@@ -15,7 +15,7 @@ Cards live in a **binder** or a **deck box** — never as inventory stacks of in
 - **Player-to-Player Trading** — Live trade screen for exchanging cards and Dust (`/spellblock trade`)
 - **Deck Boxes & Imports** — Import decks directly from Moxfield and Archidekt or build from your binder
 - **Multi-Seat Card Tables** — 11 wood variants with dynamic merged table layouts, hand/battlefield/graveyard/exile zones, scrollable scry/surveil/library search, life totals, commander damage, counters, loyalty, and token spawning
-- **Configurable Art Cache** — Choose `NORMAL`, `LARGE` JPEG, or full `PNG` in **Options → SpellBlock…**, cached outside `config/` under `<gameDir>/SpellBlock/art/`
+- **Configurable Art Cache** — Choose `NORMAL`, `LARGE` JPEG, or full `PNG` in SpellBlock Settings (press **`K`** or change in **Options → Controls → Key Binds**), cached outside `config/` under `<gameDir>/SpellBlock/art/`
 
 ## Requirements
 
@@ -34,7 +34,8 @@ Cards live in a **binder** or a **deck box** — never as inventory stacks of in
 | `/spellblock import archidekt <url\|id>` | op (level 2) | Import an Archidekt deck into a deck box |
 | `/spellblock trade <player>` | player | Send or accept a trade request |
 | `/spellblock trade cancel` | player | Cancel an active trade or pending request |
-| `/spellblock config` | client | Open SpellBlock art settings (also **Options → SpellBlock…**) |
+
+Press **`K`** in-game to open SpellBlock Settings (rebindable under **Options → Controls → Key Binds → SpellBlock**).
 
 ## Configuration
 

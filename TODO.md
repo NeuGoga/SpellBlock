@@ -18,7 +18,7 @@ Beta 2 is playable for collecting, chest loot, crafting/dusting, trading, and fr
 
 - Token kit coverage when Scryfall `all_parts` metadata is incomplete for a deck
 - Client art cache disk footprint optimization (compressed on-disk storage)
-- Optional Mod Menu / Cloth Config screen integration alongside **Options → SpellBlock…**
+- Optional Mod Menu / Cloth Config screen integration alongside the **K** settings screen
 
 ## Completed (Beta 1 & Beta 2)
 

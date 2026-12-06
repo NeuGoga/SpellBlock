@@ -281,6 +281,14 @@ final class ContextMenu {
 					labels.add("Request control");
 					actions.add("ac:" + menuExtra + ":f");
 					headers.add(false);
+					if (!menuFaceDown) {
+						labels.add("Tokens");
+						actions.add("");
+						headers.add(true);
+						labels.add("Make a token copy");
+						actions.add("copytok:" + menuExtra);
+						headers.add(false);
+					}
 				}
 			}
 			if ("grave".equals(menuZone) || "exile".equals(menuZone)) {

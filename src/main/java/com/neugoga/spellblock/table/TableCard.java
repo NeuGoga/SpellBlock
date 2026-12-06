@@ -159,7 +159,7 @@ public record TableCard(
 
 	/** Battlefield token-copy of this card: same art, new id later, no counters, marked token. */
 	public TableCard asTokenCopy() {
-		return new TableCard(oracleId, printingId, finish, false, false, flipped, ownerSeat, 0, true, "", 0, 0, 0, 0);
+		return new TableCard(oracleId, printingId, finish, false, false, flipped, ownerSeat, 0, true, oracleId.isEmpty() ? label : "", 0, 0, 0, 0);
 	}
 
 	private static TableCard copy(

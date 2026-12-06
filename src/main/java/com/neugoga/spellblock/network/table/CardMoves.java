@@ -6,6 +6,7 @@ import com.neugoga.spellblock.catalog.OracleService;
 import com.neugoga.spellblock.item.SpellBlockComponents;
 import com.neugoga.spellblock.library.DeckBoxData;
 import com.neugoga.spellblock.table.SeatZones;
+import com.neugoga.spellblock.table.TableBlock;
 import com.neugoga.spellblock.table.TableBlockEntity;
 import com.neugoga.spellblock.table.TableCard;
 import com.neugoga.spellblock.table.TableSeat;
@@ -16,6 +17,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.state.BlockState;
 
 import java.util.List;
 import java.util.Locale;
@@ -167,7 +169,7 @@ public final class CardMoves {
 			return;
 		}
 		TableCard source = zones.battlefield().get(index);
-		TableCard copy = source.asTokenCopy().withId(table.allocateCardId()).withOwner("");
+		TableCard copy = buildTokenCopy(source, table.allocateCardId());
 		if (!zones.addBattlefield(copy)) {
 			send(player, origin, seat, table, "");
 			return;
@@ -175,6 +177,49 @@ public final class CardMoves {
 		table.sync();
 		level.playSound(null, origin, SoundEvents.WOOL_PLACE, SoundSource.PLAYERS, 0.35f, 1.4f);
 		send(player, origin, seat, table, "");
+	}
+
+	public static void copyOpponentToken(
+		ServerPlayer player,
+		ServerLevel level,
+		BlockPos origin,
+		TableBlockEntity table,
+		TableSeat seat,
+		String ownerSeatName,
+		int cardId
+	) {
+		TableSeat owner = seatOf(ownerSeatName);
+		BlockState state = level.getBlockState(origin);
+		if (owner == null || owner == seat
+			|| !(state.getBlock() instanceof TableBlock)
+			|| !TableSeat.fits(state.getValue(TableBlock.SIZE), owner)
+			|| table.get(owner).isEmpty()) {
+			send(player, origin, seat, table, "");
+			return;
+		}
+		SeatZones ownerZones = table.zones(owner);
+		int index = ownerZones.indexOfId(TableZone.FIELD, cardId);
+		if (index < 0) {
+			send(player, origin, seat, table, "");
+			return;
+		}
+		TableCard source = ownerZones.battlefield().get(index);
+		if (source.faceDown()) {
+			send(player, origin, seat, table, "");
+			return;
+		}
+		TableCard copy = buildTokenCopy(source, table.allocateCardId());
+		if (!table.zones(seat).addBattlefield(copy)) {
+			send(player, origin, seat, table, TableZone.FIELD.fullMessage());
+			return;
+		}
+		table.sync();
+		level.playSound(null, origin, SoundEvents.WOOL_PLACE, SoundSource.PLAYERS, 0.35f, 1.4f);
+		send(player, origin, seat, table, "");
+	}
+
+	static TableCard buildTokenCopy(TableCard source, int newId) {
+		return source.asTokenCopy().withId(newId).withOwner("");
 	}
 
 	public static void adjustCounters(ServerPlayer player, ServerLevel level, BlockPos origin, TableBlockEntity table, TableSeat seat, int index, String kind, int amount) {

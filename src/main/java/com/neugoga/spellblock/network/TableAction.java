@@ -82,6 +82,7 @@ public enum TableAction {
 	MILL("mill:", true),
 	DRAW_MANY("drawn:", true),
 	TOKEN_SPAWN("token:", true),
+	COPY_OPPONENT_TOKEN("copytok:", true),
 	/** arg = targetSeat|fromSeat */
 	CMD_DMG("cmd:", true),
 	/** arg = zone, amount = N from top */

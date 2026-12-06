@@ -24,6 +24,7 @@ import java.util.UUID;
 
 import static com.neugoga.spellblock.network.table.CardMoves.adjustCounters;
 import static com.neugoga.spellblock.network.table.CardMoves.clearAllCounters;
+import static com.neugoga.spellblock.network.table.CardMoves.copyOpponentToken;
 import static com.neugoga.spellblock.network.table.CardMoves.flip;
 import static com.neugoga.spellblock.network.table.CardMoves.playDown;
 import static com.neugoga.spellblock.network.table.CardMoves.putBack;
@@ -223,6 +224,7 @@ public final class TableServer {
 			case MILL -> mill(player, level, origin, table, seat, parseCount(action));
 			case DRAW_MANY -> drawMany(player, level, origin, table, seat, parseCount(action));
 			case TOKEN_SPAWN -> spawnToken(player, level, origin, table, seat, arg);
+			case COPY_OPPONENT_TOKEN -> copyOpponentToken(player, level, origin, table, seat, arg, payload.cardId());
 			case CMD_DMG -> {
 				String target = arg;
 				String from = seat.name();
